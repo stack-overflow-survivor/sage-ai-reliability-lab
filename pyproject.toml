@@ -1,0 +1,16 @@
+[project]
+name = "sage-ai-reliability-lab"
+version = "0.1.0"
+description = "Responsible healthcare voice-agent reliability lab with synthetic data, evals, and feedback loops."
+requires-python = ">=3.10"
+dependencies = [
+  "gradio>=5.0",
+  "pandas>=2.0",
+  "scikit-learn>=1.3",
+  "plotly>=5.20",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+

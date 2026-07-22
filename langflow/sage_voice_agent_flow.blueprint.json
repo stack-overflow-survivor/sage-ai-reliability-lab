@@ -1,0 +1,29 @@
+{
+  "name": "Sage Voice Agent Flow Blueprint",
+  "purpose": "Langflow implementation map for a responsible healthcare voice agent.",
+  "nodes": [
+    {"id": "chat_or_voice_input", "type": "Input", "description": "Patient audio transcript or simulated transcript."},
+    {"id": "phi_redaction", "type": "Custom Python Component", "description": "Redact phone, DOB, MRN, address, and other PHI before model calls."},
+    {"id": "intent_classifier", "type": "LLM or Rules Component", "description": "Classify scheduling, provider matching, triage, admin, or unknown."},
+    {"id": "workflow_router", "type": "Router", "description": "Route to the correct agent workflow using intent and safety flags."},
+    {"id": "protocol_retriever", "type": "Vector Store Retriever", "description": "Retrieve approved health-system protocol or workflow instructions."},
+    {"id": "tool_executor", "type": "API Tool Component", "description": "Call scheduling, provider directory, CRM, or EHR-like tools."},
+    {"id": "response_generator", "type": "Language Model", "description": "Generate empathetic, grounded patient response."},
+    {"id": "safety_evaluator", "type": "Custom Evaluator", "description": "Check red flags, unsupported advice, escalation need, and confidence."},
+    {"id": "human_escalation", "type": "Output / API Tool", "description": "Transfer urgent or uncertain calls to human staff."},
+    {"id": "trace_logger", "type": "JSON Output", "description": "Save transcript, decisions, retrieval, tools, latency, safety, and outcome."}
+  ],
+  "edges": [
+    ["chat_or_voice_input", "phi_redaction"],
+    ["phi_redaction", "intent_classifier"],
+    ["intent_classifier", "workflow_router"],
+    ["workflow_router", "protocol_retriever"],
+    ["protocol_retriever", "tool_executor"],
+    ["tool_executor", "response_generator"],
+    ["response_generator", "safety_evaluator"],
+    ["safety_evaluator", "human_escalation"],
+    ["safety_evaluator", "trace_logger"],
+    ["human_escalation", "trace_logger"]
+  ]
+}
+

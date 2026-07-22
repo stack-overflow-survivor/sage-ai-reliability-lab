@@ -1,0 +1,24 @@
+{
+  "name": "Sage Feedback Loop Flow Blueprint",
+  "purpose": "Langflow implementation map for AI quality, feedback, and reliability automation.",
+  "nodes": [
+    {"id": "completed_call_trace", "type": "JSON Input", "description": "Transcript, response, retrieved context, tool calls, escalation, outcome."},
+    {"id": "automated_evaluator", "type": "Evaluator", "description": "Score task success, safety, escalation quality, protocol adherence, empathy, and latency."},
+    {"id": "failure_classifier", "type": "LLM or Rules Component", "description": "Classify ASR, routing, reasoning, retrieval, tool, safety, or escalation failure."},
+    {"id": "failure_clusterer", "type": "Embedding + Clustering Component", "description": "Cluster recurring failures across production calls."},
+    {"id": "human_qa_review", "type": "Human-in-the-loop Component", "description": "Reviewer labels severity, expected behavior, and root cause."},
+    {"id": "recommendation_generator", "type": "Language Model", "description": "Suggest prompt, retrieval, tool, workflow, or escalation-rule fix."},
+    {"id": "regression_case_writer", "type": "Custom Python Component", "description": "Convert important failures into replayable test cases."},
+    {"id": "issue_router", "type": "Router/API Tool", "description": "Route to AI, backend, ops, product, or clinical workflow owner."}
+  ],
+  "edges": [
+    ["completed_call_trace", "automated_evaluator"],
+    ["automated_evaluator", "failure_classifier"],
+    ["failure_classifier", "failure_clusterer"],
+    ["failure_clusterer", "human_qa_review"],
+    ["human_qa_review", "recommendation_generator"],
+    ["recommendation_generator", "regression_case_writer"],
+    ["recommendation_generator", "issue_router"]
+  ]
+}
+
