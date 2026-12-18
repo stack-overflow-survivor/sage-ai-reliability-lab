@@ -11,9 +11,13 @@ pinned: false
 
 # Sage AI Reliability Lab
 
-An end-to-end AI engineering project for responsible healthcare voice agents.
+Simulates a healthcare voice agent loop with safety checks, traces, evaluation, and failure clustering.
 
-The app simulates the production loop behind a care-navigation voice agent:
+**Status:** Working prototype | **Stack:** Python, Gradio, Plotly | **Run:** `python app.py`
+
+[Architecture](#system-architecture) · [Quickstart](#quickstart)
+
+The app simulates the production loop behind a care navigation voice agent:
 
 1. Ingest a patient conversation.
 2. Route it through an agent workflow.
@@ -33,7 +37,7 @@ Interview positioning:
 
 > The live agent helps the current patient. The feedback system makes the next thousand calls better.
 
-## Architecture
+## System Architecture
 
 ```text
 Patient transcript
@@ -52,7 +56,7 @@ Patient transcript
 -> Regression case generation
 ```
 
-## Local Setup
+## Quickstart
 
 ```bash
 cd sage-ai-reliability-lab
@@ -69,10 +73,10 @@ Then open the local Gradio URL printed in the terminal.
 
 This repository is structured for a Gradio Space:
 
-- `app.py`
-- `requirements.txt`
-- `README.md` with Space metadata
-- `src/sage_reliability_lab`
+* `app.py`
+* `requirements.txt`
+* `README.md` with Space metadata
+* `src/sage_reliability_lab`
 
 When you are ready:
 
@@ -90,8 +94,11 @@ Add API keys later as Hugging Face Space secrets, not hardcoded files.
 
 The `langflow/` folder contains a blueprint for reproducing the same flow visually in Langflow:
 
-- `sage_voice_agent_flow.blueprint.json`
-- `sage_feedback_loop_flow.blueprint.json`
+* `sage_voice_agent_flow.blueprint.json`
+* `sage_feedback_loop_flow.blueprint.json`
 
 Use them as implementation maps. The Python app is the source of truth for local testing.
 
+Built by Aravind Kumar. More systems at github.com/stack-overflow-survivor
+
+Part of a public AI engineering portfolio covering serving, agents, retrieval, and evaluation.
